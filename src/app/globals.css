@@ -1,0 +1,357 @@
+/* Updated: 2025-09-06T14:38:33.114548 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Kalam:wght@400;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Shadcn/UI Base Colors - Light Theme */
+  --color-background: #FFFFFF;
+  --color-foreground: #333333; /* Dark Gray for text */
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #333333;
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #333333;
+
+  --color-primary: #FF0080; /* Accent Magenta */
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: #0033FF; /* Primary Blue */
+  --color-secondary-foreground: #FFFFFF;
+
+  --color-muted: #FFE6F7; /* Light Pink */
+  --color-muted-foreground: #333333;
+
+  --color-accent: #00FFFF; /* Accent Cyan */
+  --color-accent-foreground: #333333;
+
+  --color-destructive: #ef4444; /* Default red for destructive actions */
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #E5E5E5; /* Light gray border */
+  --color-input: #E5E5E5;
+  --color-ring: #0033FF; /* Primary Blue for focus rings */
+
+  /* Chart colors (can be adapted or removed if not used) */
+  --color-chart-1: #FF0080; /* Magenta */
+  --color-chart-2: #00FFFF; /* Cyan */
+  --color-chart-3: #0033FF; /* Blue */
+  --color-chart-4: #00FF80; /* Green Accent */
+  --color-chart-5: #FFE6F7; /* Light Pink */
+
+  /* Custom Design Tokens */
+  --color-primary-blue: #0033FF;
+  --color-accent-magenta: #FF0080;
+  --color-accent-cyan: #00FFFF;
+  --color-light-pink: #FFE6F7;
+  --color-dark-gray: #333333;
+  --color-green-accent: #00FF80;
+
+  --font-display: "Kalam", cursive;
+  --font-body: "Inter", sans-serif;
+  --font-sketchy: "Kalam", cursive;
+
+  --radius-lg: 1.5rem; /* 24px for large containers */
+  --radius-md: 1rem; /* 16px for cards */
+  --radius-sm: 0.5rem; /* 8px for buttons */
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want the remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+
+  /* Custom color utilities */
+  .text-primary-blue { color: var(--color-primary-blue); }
+  .text-accent-magenta { color: var(--color-accent-magenta); }
+  .text-accent-cyan { color: var(--color-accent-cyan); }
+  .text-light-pink { color: var(--color-light-pink); }
+  .text-dark-gray { color: var(--color-dark-gray); }
+  .text-green-accent { color: var(--color-green-accent); }
+  
+  .bg-primary-blue { background-color: var(--color-primary-blue); }
+  .bg-accent-magenta { background-color: var(--color-accent-magenta); }
+  .bg-accent-cyan { background-color: var(--color-accent-cyan); }
+  .bg-light-pink { background-color: var(--color-light-pink); }
+  .bg-dark-gray { background-color: var(--color-dark-gray); }
+  .bg-green-accent { background-color: var(--color-green-accent); }
+  
+  .border-primary-blue { border-color: var(--color-primary-blue); }
+  .border-accent-magenta { border-color: var(--color-accent-magenta); }
+  .border-accent-cyan { border-color: var(--color-accent-cyan); }
+  .border-light-pink { border-color: var(--color-light-pink); }
+  .border-dark-gray { border-color: var(--color-dark-gray); }
+  .border-green-accent { border-color: var(--color-green-accent); }
+
+  /* Sketchy Fun Styles */
+  .sketchy-border {
+    border-radius: 12px 20px 15px 18px / 18px 15px 20px 12px;
+    border: 3px solid;
+    border-image: url("data:image/svg+xml,%3csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m2,2 l96,0 l0,96 l-96,0 z' fill='none' stroke='%23333' stroke-width='3' stroke-dasharray='8,5' stroke-linecap='round'/%3e%3c/svg%3e") 3;
+  }
+
+  .sketchy-card {
+    border-radius: 15px 25px 20px 18px / 20px 18px 25px 15px;
+    transform: rotate(-1deg);
+    transition: all 0.3s ease;
+  }
+
+  .sketchy-card:hover {
+    transform: rotate(1deg) scale(1.02);
+  }
+
+  .sketchy-button {
+    border-radius: 8px 12px 10px 14px / 14px 10px 12px 8px;
+    transform: rotate(-0.5deg);
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .sketchy-button:hover {
+    transform: rotate(0.5deg) translateY(-2px);
+  }
+
+  .sketchy-button::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px dashed currentColor;
+    border-radius: 8px 12px 10px 14px / 14px 10px 12px 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .sketchy-button:hover::before {
+    opacity: 0.3;
+  }
+
+  .sketchy-text {
+    font-family: var(--font-sketchy);
+    transform: rotate(-1deg);
+  }
+
+  .wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  .float-sketchy {
+    animation: float-sketchy 6s ease-in-out infinite;
+  }
+
+  .bounce-sketchy {
+    animation: bounce-sketchy 2s infinite;
+  }
+
+  .draggable {
+    cursor: grab;
+    transition: transform 0.2s ease;
+  }
+
+  .draggable:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  .draggable:active {
+    cursor: grabbing;
+    transform: scale(1.2) rotate(10deg);
+  }
+
+  .doodle-decoration {
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.7;
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+    --radius: var(--radius-md); /* Default radius for Shadcn components */
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-family: var(--font-sketchy);
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--color-primary-blue);
+    transform: rotate(-1deg);
+  }
+
+  h2 {
+    font-family: var(--font-sketchy);
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 0.05em; /* Spaced lettering */
+    color: var(--color-dark-gray);
+    transform: rotate(0.5deg);
+  }
+
+  h3 {
+    font-family: var(--font-sketchy);
+    transform: rotate(-0.5deg);
+  }
+
+  p {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-dark-gray);
+  }
+
+  small {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .btn-text {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .nav-text {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    50% { transform: translateY(0px) rotate(0deg); }
+    75% { transform: translateY(-5px) rotate(-1deg); }
+  }
+
+  @keyframes float-sketchy {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    25% { transform: translateY(-15px) rotate(2deg); }
+    50% { transform: translateY(-5px) rotate(-0.5deg); }
+    75% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  @keyframes wiggle {
+    0%, 7% { transform: rotateZ(0deg); }
+    15% { transform: rotateZ(-15deg); }
+    20% { transform: rotateZ(10deg); }
+    25% { transform: rotateZ(-10deg); }
+    30% { transform: rotateZ(6deg); }
+    35% { transform: rotateZ(-4deg); }
+    40%, 100% { transform: rotateZ(0deg); }
+  }
+
+  @keyframes bounce-sketchy {
+    0%, 20%, 53%, 80%, 100% {
+      transform: translate3d(0,0,0) rotate(-1deg);
+    }
+    40%, 43% {
+      transform: translate3d(0, -20px, 0) rotate(1deg);
+    }
+    70% {
+      transform: translate3d(0, -10px, 0) rotate(-0.5deg);
+    }
+    90% {
+      transform: translate3d(0, -4px, 0) rotate(0.5deg);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-sketchy {
+    animation: float-sketchy 6s ease-in-out infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  .animate-bounce-sketchy {
+    animation: bounce-sketchy 2s infinite;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
